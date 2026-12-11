@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقسيط — متابعة الأقساط</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <h1 id="appTitle">تقسيط</h1>
+      <p id="appSub">متابعة أقساط العملاء — كل حاجة على الجهاز</p>
+    </div>
+    <div class="top-actions">
+      <button id="langBtn" class="ghost" type="button">EN</button>
+      <button id="backupBtn" class="ghost" type="button" data-i18n="backup">نسخة احتياطية</button>
+      <label class="ghost file" data-i18n="restore">استرجاع
+        <input id="restoreInput" type="file" accept="application/json" hidden>
+      </label>
+    </div>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="panel">
+    <h2 data-i18n="newContract">عقد جديد</h2>
+    <form id="contractForm" class="grid" autocomplete="off">
+      <label><span data-i18n="customer">اسم العميل</span><input name="customer" required></label>
+      <label><span data-i18n="phone">رقم الموبايل</span><input name="phone" inputmode="tel"></label>
+      <label><span data-i18n="item">السلعة</span><input name="item"></label>
+      <label><span data-i18n="total">الإجمالي</span><input name="total" type="number" min="1" step="0.01" required></label>
+      <label><span data-i18n="down">المقدم</span><input name="down" type="number" min="0" step="0.01" value="0"></label>
+      <label><span data-i18n="months">عدد الأقساط</span><input name="months" type="number" min="1" step="1" value="6" required></label>
+      <label><span data-i18n="firstDue">أول قسط</span><input name="startDate" type="date" required></label>
+      <div class="form-actions">
+        <button type="submit" class="primary" data-i18n="add">إضافة العقد</button>
+      </div>
+    </form>
+    <p id="formError" class="error" hidden></p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2 data-i18n="contracts">العقود</h2>
+      <input id="search" type="search" data-i18n-ph="search" placeholder="ابحث بالاسم">
+    </div>
+    <div id="list" class="list"></div>
+    <p id="empty" class="empty" data-i18n="empty">مفيش عقود لسه. أضف أول عقد من الفورم فوق.</p>
+  </section>
+
+  <section id="detail" class="panel" hidden>
+    <div class="panel-head">
+      <h2 id="detailTitle"></h2>
+      <div class="top-actions">
+        <button id="printBtn" class="ghost" type="button" data-i18n="print">طباعة</button>
+        <button id="closeDetail" class="ghost" type="button" data-i18n="close">إغلاق</button>
+      </div>
+    </div>
+    <div id="detailMeta" class="meta"></div>
+    <table class="table">
+      <thead>
+        <tr>
+          <th data-i18n="n">#</th>
+          <th data-i18n="due">الاستحقاق</th>
+          <th data-i18n="amount">القيمة</th>
+          <th data-i18n="status">الحالة</th>
+          <th data-i18n="action">إجراء</th>
+        </tr>
+      </thead>
+      <tbody id="detailRows"></tbody>
+    </table>
+  </section>
+
+  <footer class="foot">
+    <span data-i18n="footNote">البيانات محفوظة في المتصفح بس. اعمل نسخة احتياطية كل فترة.</span>
+  </footer>
+</div>
+
+<script>
+  /* default the first due date to today, in the visitor's own timezone */
+  (function () {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    var el = document.querySelector('[name="startDate"]');
+    if (el) el.value = d.getFullYear() + '-' + m + '-' + day;
+  })();
+</script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
